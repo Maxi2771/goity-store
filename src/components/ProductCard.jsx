@@ -1,8 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Plus, MessageCircle } from 'lucide-react';
 import { abrirWhatsApp, formatearPrecio } from '../config/storeConfig';
 
 export default function ProductCard({ producto, onAddToCart, onVerDetalle }) {
+  const tieneVariantes = Array.isArray(producto.variantes) && producto.variantes.length > 0;
+  const [varianteIdx, setVarianteIdx] = useState(0);
+  const varianteActual = tieneVariantes ? producto.variantes[varianteIdx] : null;
+
+  const precioMostrar = varianteActual ? varianteActual.precio : producto.precio;
+  const skuMostrar = varianteActual ? varianteActual.sku : producto.sku;
+
+  const handleAgregar = () => {
+    if (varianteActual) {
+      onAddToCart({
+        ...producto,
+        id: `${producto.id}-${varianteActual.color}`,
+        nombre: `${producto.nombre} (${varianteActual.color})`,
+        precio: varianteActual.precio,
+        sku: varianteActual.sku,
+        colorSeleccionado: varianteActual.color
+      });
+    } else {
+      onAddToCart(producto);
+    }
+  };
+
   return (
     <article className="bg-[#111115] border border-white/8 hover:border-white/25 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
       <div>
@@ -38,7 +60,31 @@ export default function ProductCard({ producto, onAddToCart, onVerDetalle }) {
               {producto.nombre}
             </h3>
           </button>
-          <p className="text-xs text-zinc-400 mt-1 line-clamp-1">
+
+          {tieneVariantes && (
+            <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+              {producto.variantes.map((v, i) => (
+                <button
+                  key={v.color}
+                  type="button"
+                  onClick={() => setVarianteIdx(i)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                    varianteIdx === i
+                      ? 'border-white text-white bg-white/10'
+                      : 'border-white/10 text-zinc-400 hover:border-white/25'
+                  }`}
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full border border-white/30"
+                    style={{ backgroundColor: v.hex }}
+                  />
+                  {v.color}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <p className="text-xs text-zinc-400 mt-2 line-clamp-1">
             {producto.resumen}
           </p>
         </div>
@@ -47,18 +93,16 @@ export default function ProductCard({ producto, onAddToCart, onVerDetalle }) {
       <div className="px-4 pb-4 pt-3 border-t border-white/6 flex items-end justify-between gap-2">
         <div>
           <p className="text-lg font-black text-white leading-none">
-            {formatearPrecio(producto.precio)}
+            {formatearPrecio(precioMostrar)}
           </p>
-          {producto.precioTransferencia > 0 && (
-            <p className="text-[11px] font-medium text-emerald-400 mt-1">
-              {formatearPrecio(producto.precioTransferencia)} transf.
-            </p>
-          )}
+          <p className="text-[11px] font-medium text-emerald-400 mt-1">
+            Solo efectivo
+          </p>
         </div>
 
         {producto.stock ? (
           <button
-            onClick={() => onAddToCart(producto)}
+            onClick={handleAgregar}
             className="w-9 h-9 rounded-full bg-white hover:bg-[#4777ff] text-[#0A0A0C] hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
             title="Agregar al pedido"
           >
@@ -68,7 +112,9 @@ export default function ProductCard({ producto, onAddToCart, onVerDetalle }) {
           <button
             onClick={() =>
               abrirWhatsApp(
-                `Hola Goity Store! Consulto stock de: ${producto.nombre} (${producto.sku}).`
+                `Hola Goity Store! Consulto stock de: ${producto.nombre}${
+                  varianteActual ? ` (${varianteActual.color})` : ''
+                } (${skuMostrar}).`
               )
             }
             className="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-500/20 text-emerald-400 flex items-center justify-center transition cursor-pointer shrink-0"

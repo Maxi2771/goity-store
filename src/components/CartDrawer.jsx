@@ -1,16 +1,12 @@
 import React from 'react';
-import { X, ShoppingCart, Minus, Plus, MessageCircle } from 'lucide-react';
+import { X, ShoppingBag, Minus, Plus, MessageCircle } from 'lucide-react';
 import { abrirWhatsApp, formatearPrecio } from '../config/storeConfig';
 
 export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
   if (!abierto) return null;
 
   const totalItems = carrito.reduce((acc, i) => acc + i.cantidad, 0);
-  const totalLista = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
-  const totalTransf = carrito.reduce(
-    (acc, i) => acc + (i.precioTransferencia || i.precio) * i.cantidad,
-    0
-  );
+  const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
 
   const enviarPedido = () => {
     const detalle = carrito
@@ -27,8 +23,7 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
       '',
       detalle,
       '',
-      `Total lista: ${formatearPrecio(totalLista)}`,
-      `Total efectivo / transf.: ${formatearPrecio(totalTransf)}`
+      `Total (pago en efectivo): ${formatearPrecio(total)}`
     ].join('\n');
 
     abrirWhatsApp(mensaje);
@@ -37,16 +32,16 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex justify-end"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex justify-end"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-zinc-950 border-l border-zinc-800 w-full max-w-md h-full flex flex-col justify-between p-6"
+        className="bg-[#0A0A0C] border-l border-white/10 w-full max-w-md h-full flex flex-col justify-between p-6"
       >
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+          <div className="flex items-center justify-between pb-4 border-b border-white/10">
             <h3 className="font-black text-white text-lg flex items-center gap-2">
-              <ShoppingCart className="w-5 h-5 text-[#4777ff]" />
+              <ShoppingBag className="w-5 h-5 text-[#4777ff]" />
               <span>Tu pedido ({totalItems})</span>
             </h3>
             <button onClick={onClose} className="text-zinc-400 hover:text-white cursor-pointer">
@@ -63,7 +58,7 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
               {carrito.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex items-center justify-between gap-3"
+                  className="bg-[#111115] border border-white/8 rounded-xl p-3.5 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-white truncate">{item.nombre}</p>
@@ -74,7 +69,7 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => onChangeQty(item.id, -1)}
-                      className="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center cursor-pointer"
+                      className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white flex items-center justify-center cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -83,7 +78,7 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
                     </span>
                     <button
                       onClick={() => onChangeQty(item.id, 1)}
-                      className="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center cursor-pointer"
+                      className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white flex items-center justify-center cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -95,14 +90,12 @@ export default function CartDrawer({ abierto, onClose, carrito, onChangeQty }) {
         </div>
 
         {carrito.length > 0 && (
-          <div className="pt-4 border-t border-zinc-800 space-y-3">
-            <div className="flex justify-between text-sm text-zinc-300">
-              <span>Total lista</span>
-              <span className="font-bold text-white">{formatearPrecio(totalLista)}</span>
-            </div>
-            <div className="flex justify-between text-sm text-emerald-400">
-              <span>Efectivo / Transferencia</span>
-              <span className="font-black text-lg">{formatearPrecio(totalTransf)}</span>
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <div className="flex justify-between items-center text-sm text-zinc-300">
+              <span>Total en efectivo</span>
+              <span className="font-black text-xl text-emerald-400">
+                {formatearPrecio(total)}
+              </span>
             </div>
             <button
               onClick={enviarPedido}

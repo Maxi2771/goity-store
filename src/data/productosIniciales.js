@@ -2,8 +2,7 @@ export const CATEGORIAS = [
   'Todo',
   'Calculadoras',
   'Tablets',
-  'Celulares',
-  'Accesorios'
+  'Celulares'
 ];
 
 export const PRODUCTOS_INICIALES = [
@@ -12,11 +11,10 @@ export const PRODUCTOS_INICIALES = [
     sku: 'CAS-991-ES',
     nombre: 'Casio fx-991ES PLUS 2nd Edition',
     categoria: 'Calculadoras',
-    precio: 48000,
-    precioTransferencia: 44500,
+    precio: 50000,
     stock: true,
     destacado: true,
-    resumen: '417 funciones · Original en caja · Ideal facultad y exactas',
+    resumen: '417 funciones · Original en caja · Negro o Rosa',
     descripcion: 'Calculadora científica original de segunda edición con pantalla natural V.P.A.M. Resuelve matrices, integrales, derivadas, ecuaciones y números complejos.',
     specs: [
       '417 funciones científicas',
@@ -24,7 +22,29 @@ export const PRODUCTOS_INICIALES = [
       'Apta para parciales y finales',
       'Incluye tapa rígida y manual'
     ],
-    imagen: 'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=600&q=80'
+    imagen: '/fx-991-black-2.png',
+    variantes: [
+      {
+        color: 'Negro',
+        hex: '#18181b',
+        precio: 50000,
+        sku: 'CAS-991-NEG',
+        imagenes: [
+          '/fx991-black.jpg',
+          'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        color: 'Rosa',
+        hex: '#ec4899',
+        precio: 60000,
+        sku: 'CAS-991-ROS',
+        imagenes: [
+          '/fx991-pink.jpg',
+          'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=800&q=80'
+        ]
+      }
+    ]
   },
   {
     id: 2,
@@ -32,7 +52,6 @@ export const PRODUCTOS_INICIALES = [
     nombre: 'Redmi Pad 2 (128GB)',
     categoria: 'Tablets',
     precio: 345000,
-    precioTransferencia: 325000,
     stock: true,
     destacado: true,
     resumen: 'Pantalla amplia · Ideal apuntes y PDFs · Nueva en caja',
@@ -51,7 +70,6 @@ export const PRODUCTOS_INICIALES = [
     nombre: 'Lenovo Idea Tab',
     categoria: 'Tablets',
     precio: 320000,
-    precioTransferencia: 300000,
     stock: true,
     destacado: false,
     resumen: 'Gran pantalla · Multitarea · Estudio y trabajo',
@@ -66,30 +84,10 @@ export const PRODUCTOS_INICIALES = [
   },
   {
     id: 4,
-    sku: 'XIA-PEN-01',
-    nombre: 'Redmi Smart Pen',
-    categoria: 'Accesorios',
-    precio: 79000,
-    precioTransferencia: 74000,
-    stock: true,
-    destacado: false,
-    resumen: 'Baja latencia · Sensibilidad a la presión · Original',
-    descripcion: 'Lápiz óptico ideal para escribir fórmulas, subrayar PDFs y dibujar diagramas con trazo preciso y natural.',
-    specs: [
-      'Baja latencia de escritura',
-      'Botones de acceso rápido',
-      'Carga rápida por USB-C',
-      'Punta de repuesto incluida'
-    ],
-    imagen: 'https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=600&q=80'
-  },
-  {
-    id: 5,
     sku: 'CEL-PRO-256',
     nombre: 'Smartphone Gama Media 5G (256GB)',
     categoria: 'Celulares',
     precio: 490000,
-    precioTransferencia: 465000,
     stock: false,
     destacado: false,
     resumen: '256GB · Carga rápida · Consultar colores disponibles',
@@ -115,7 +113,7 @@ export const FAQS = [
   },
   {
     q: '¿Qué medios de pago aceptan?',
-    a: 'Aceptamos efectivo, transferencia bancaria (con precio promocional) y otras opciones a coordinar por WhatsApp.'
+    a: 'Trabajamos únicamente con pago en efectivo al momento de la entrega.'
   },
   {
     q: '¿No sabés qué modelo elegir para tu carrera?',
